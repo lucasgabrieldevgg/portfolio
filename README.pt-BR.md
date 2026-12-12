@@ -1,9 +1,8 @@
-# Galáxia Dev GG — Portfólio do Lucas Gabriel
+# Lucas Gabriel — Portfólio
 
 [English](README.md) · **Português**
 
-Portfólio pessoal de **Lucas Gabriel** sob sua marca dev **Galáxia Dev GG**
-(no logo, "Galaxia Dev" sem acento) — a casa do canal dev dele no YouTube, o GaláxiaDev (@galaxiadev). Desenvolvedor júnior de IA que constrói agentes de
+Portfólio pessoal de **Lucas Gabriel** — a casa do canal dev dele no YouTube, o GaláxiaDev (@galaxiadev). Desenvolvedor júnior de IA que constrói agentes de
 IA e projetos web em público. Um site estático, sem
 etapa de build, sem framework e sem imagens pesadas: HTML, CSS e um pouco
 de JavaScript progressivo (a página funciona por completo com o JavaScript

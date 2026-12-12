@@ -1,9 +1,8 @@
-# Galáxia Dev GG — Lucas Gabriel's Portfolio
+# Lucas Gabriel — Portfolio
 
 **English** · [Português](README.pt-BR.md)
 
-Personal portfolio of **Lucas Gabriel** under his dev brand **Galáxia Dev GG**
-(the logo reads "Galaxia Dev", without the accent) — the developer
+Personal portfolio of **Lucas Gabriel** — the developer
 home of his dev YouTube channel, GaláxiaDev (@galaxiadev). A junior AI developer
 building AI agents and web projects in public. A static site with no build step, no
 framework and no heavy images: plain HTML, CSS and a little progressive

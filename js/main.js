@@ -100,40 +100,153 @@
     else animateCount(el, target, 1100, 900, true);
   });
 
+  /* "2h ago" reads faster than a date; the exact date rides along
+     in the <time> title and as muted text next to it. */
+  var relativeTime = function (when) {
+    var seconds = Math.round((Date.now() - when.getTime()) / 1000);
+    if (seconds < 90) return "just now";
+    var minutes = Math.round(seconds / 60);
+    if (minutes < 60) return minutes + " min ago";
+    var hours = Math.round(minutes / 60);
+    if (hours < 24) return hours + (hours === 1 ? " hour ago" : " hours ago");
+    var days = Math.round(hours / 24);
+    if (days === 1) return "yesterday";
+    if (days < 7) return days + " days ago";
+    var weeks = Math.round(days / 7);
+    if (weeks < 5) return weeks + (weeks === 1 ? " week ago" : " weeks ago");
+    var months = Math.round(days / 30.44);
+    if (months < 12) return months + (months === 1 ? " month ago" : " months ago");
+    var years = Math.round(days / 365.25);
+    return years + (years === 1 ? " year ago" : " years ago");
+  };
+
+  var LANGUAGE_DOTS = {
+    "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "HTML": "#e34c26",
+    "CSS": "#663399", "Python": "#3572a5", "Shell": "#89e051"
+  };
+
+  /* Cards cascade in when the section first scrolls into view.
+     Without IO (or with reduced motion) they are simply shown. */
+  var liveObserver = null;
+  var watchLiveSection = function () {
+    if (!liveSection || liveSection.classList.contains("is-inview")) return;
+    if (reducedMotion || !("IntersectionObserver" in window)) {
+      liveSection.classList.add("is-inview");
+      return;
+    }
+    if (!liveObserver) {
+      liveObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            liveSection.classList.add("is-inview");
+            liveObserver.disconnect();
+          }
+        });
+      }, { threshold: 0.08, rootMargin: "0px 0px -4% 0px" });
+      liveObserver.observe(liveSection);
+      /* Safety net: never leave in-viewport cards hidden. */
+      setTimeout(function () {
+        var r = liveSection.getBoundingClientRect();
+        if (r.top < window.innerHeight && r.bottom > 0) {
+          liveSection.classList.add("is-inview");
+        }
+      }, 3000);
+    }
+  };
+
   var renderLiveRepos = function (repos) {
     if (!liveSection || !repos.length) return false;
     var list = liveSection.querySelector(".live-repos-list");
     var status = liveSection.querySelector(".live-repos-status");
     list.textContent = "";
-    repos.forEach(function (repo) {
+    repos.forEach(function (repo, index) {
       /* Built with textContent only: names/descriptions come from the
-         API and must never be parsed as HTML. */
+         API and must never be parsed as HTML. The whole card is the
+         link, so the touch target is the card itself. */
       var li = document.createElement("li");
-      var main = document.createElement("div");
-      var link = document.createElement("a");
-      link.href = repo.url;
-      link.rel = "noopener";
-      link.textContent = repo.name;
-      main.appendChild(link);
-      if (repo.description) {
-        var desc = document.createElement("p");
-        desc.textContent = repo.description;
-        main.appendChild(desc);
+      li.style.setProperty("--i", String(index));
+      var card = document.createElement("a");
+      card.className = "live-repo-card";
+      card.href = repo.url;
+      card.rel = "noopener";
+
+      if (index === 0) {
+        var kicker = document.createElement("span");
+        kicker.className = "live-repo-kicker";
+        kicker.textContent = "Latest push";
+        card.appendChild(kicker);
       }
-      var meta = document.createElement("small");
+
+      var name = document.createElement("span");
+      name.className = "live-repo-name";
+      name.textContent = repo.name;
+      card.appendChild(name);
+
+      var desc = document.createElement("span");
+      desc.className = "live-repo-desc" + (repo.description ? "" : " is-empty");
+      desc.textContent = repo.description ||
+        "No description yet — the code speaks for itself.";
+      card.appendChild(desc);
+
+      var meta = document.createElement("span");
+      meta.className = "live-repo-meta";
+      if (repo.language) {
+        var lang = document.createElement("span");
+        lang.className = "live-repo-lang";
+        var dot = document.createElement("span");
+        dot.className = "live-repo-dot";
+        dot.setAttribute("aria-hidden", "true");
+        dot.style.background = LANGUAGE_DOTS[repo.language] || "#f2b33d";
+        lang.appendChild(dot);
+        lang.appendChild(document.createTextNode(repo.language));
+        meta.appendChild(lang);
+      }
       var when = new Date(repo.pushedAt);
-      var dateText = isNaN(when.getTime()) ? "" :
-        when.toLocaleDateString("en-US",
+      if (!isNaN(when.getTime())) {
+        var time = document.createElement("time");
+        time.dateTime = when.toISOString();
+        var absolute = when.toLocaleDateString("en-US",
           { month: "short", day: "numeric", year: "numeric" });
-      meta.textContent = [repo.language, dateText ? "updated " + dateText : ""]
-        .filter(Boolean).join(" · ");
-      li.appendChild(main);
-      li.appendChild(meta);
+        time.title = "Last pushed " + absolute;
+        var rel = document.createElement("strong");
+        rel.textContent = "Updated " + relativeTime(when);
+        time.appendChild(rel);
+        time.appendChild(document.createTextNode(" · " + absolute));
+        meta.appendChild(time);
+      }
+      card.appendChild(meta);
+      li.appendChild(card);
       list.appendChild(li);
     });
     if (status) status.hidden = true;
     liveSection.hidden = false;
+    watchLiveSection();
     return true;
+  };
+
+  /* API unreachable and nothing cached: say so honestly and point at
+     the profile instead of leaving a hole in the page. */
+  var renderLiveFallback = function () {
+    if (!liveSection) return;
+    var status = liveSection.querySelector(".live-repos-status");
+    if (!status) { liveSection.hidden = true; return; }
+    status.textContent = "";
+    /* One wrapper span: the status is a flex row (dot + text), and
+       loose text nodes would each become a gapped flex item. */
+    var wrap = document.createElement("span");
+    wrap.appendChild(document.createTextNode(
+      "Couldn't reach GitHub just now. The latest activity is always on "));
+    var link = document.createElement("a");
+    link.href = "https://github.com/lucasgabrieldevgg";
+    link.rel = "noopener";
+    link.textContent = "my GitHub profile";
+    wrap.appendChild(link);
+    wrap.appendChild(document.createTextNode("."));
+    status.appendChild(wrap);
+    status.classList.add("is-fallback");
+    status.hidden = false;
+    liveSection.hidden = false;
+    liveSection.classList.add("is-inview");
   };
 
   var applyLiveData = function (data) {
@@ -200,8 +313,9 @@
       applyLiveData(data);
     }).catch(function () {
       /* Rate limit / offline / API down: keep cache or embedded numbers.
-         Only the never-populated loading section disappears. */
-      if (liveSection && !liveCache) liveSection.hidden = true;
+         With nothing cached, the section shows an honest fallback
+         card linking to the profile instead of vanishing. */
+      if (!liveCache) renderLiveFallback();
     });
   };
 

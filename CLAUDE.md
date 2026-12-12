@@ -1,9 +1,9 @@
-# Portfolio — Galáxia Dev GG (Lucas Gabriel)
+# Portfolio — Lucas Gabriel
 
-Static portfolio site (no build step) for the owner's dev brand
-**Galáxia Dev GG** (logo text: "Galaxia Dev", no accent) — the developer
-home of his dev YouTube channel, GaláxiaDev (@galaxiadev). Base identity work on that
-existing GaláxiaDev/Galaxia Dev identity (orbit motif); do not invent a new
+Static portfolio site (no build step) for **Lucas Gabriel** — the developer
+home of his dev YouTube channel, GaláxiaDev (@galaxiadev; brand name
+is "GaláxiaDev", with the accent). Base identity work on that
+existing GaláxiaDev identity (orbit motif); do not invent a new
 personal logo from scratch — the owner rejected unrelated concepts.
 
 Site: `index.html` + `css/style.css` +

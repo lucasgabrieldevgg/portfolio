@@ -1,4 +1,4 @@
-/* Galáxia Dev GG — Lucas Gabriel's portfolio
+/* Lucas Gabriel's portfolio (dev channel: GaláxiaDev)
    Solid colors, editorial asymmetry, flat surfaces only.
    Palette: warm paper / near-black ink / burnt orange / amber. */
 
@@ -425,7 +425,8 @@ p, li { text-wrap: pretty; }
   content: ""; position: absolute; right: 0; top: 50%;
   width: 10px; height: 10px; border-radius: 50%;
   background: var(--amber); border: 2px solid var(--ink);
-  transform: translate(50%, -50%);
+  /* keep the whole planet inside the viewport at 100% scroll */
+  transform: translate(calc(50% - 7px), -50%);
 }
 
 /* ---------- Hero choreography ---------- */
@@ -440,11 +441,17 @@ h1 { font-size: clamp(2.9rem, 7.4vw, 5.7rem); }
 @keyframes rule-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 
-/* title: word-by-word masked reveal (spans added by JS) */
+/* title: word-by-word masked reveal (spans added by JS).
+   The mask carries breathing room on every side — ascenders above,
+   descenders below, and the italic overhang of "AI agents" sideways
+   (measured ink: -0.055em left / +0.039em right of the advance) —
+   with negative margins cancelling it out of the layout, so line
+   spacing and word positions stay exactly where they were. */
 .hero-text > h1 { animation: none; }
 .word-mask {
   display: inline-block; overflow: hidden; vertical-align: bottom;
-  padding-bottom: 0.14em; margin-bottom: -0.14em; /* room for descenders */
+  padding: 0.16em 0.09em 0.2em;
+  margin: -0.16em -0.09em -0.2em;
 }
 .word-inner {
   display: inline-block; transform-origin: 0 100%;
@@ -452,7 +459,8 @@ h1 { font-size: clamp(2.9rem, 7.4vw, 5.7rem); }
   animation-delay: calc(160ms + var(--i, 0) * 65ms);
 }
 @keyframes word-rise {
-  from { opacity: 0; transform: translateY(112%) rotate(4deg); }
+  /* 140% clears the taller mask (padding included) before fading in */
+  from { opacity: 0; transform: translateY(140%) rotate(4deg); }
   to { opacity: 1; transform: translateY(0) rotate(0deg); }
 }
 .hero-text > .hero-lede { animation-delay: 620ms; }
@@ -694,25 +702,72 @@ html:not(.mo-play) .hero-text>.hero-stats,html:not(.mo-play) .hero-orbit{animati
 }
 @keyframes mo-fade{from{opacity:0}to{opacity:1}}
 
-/* ===== live GitHub numbers: "Recently updated" list ===== */
-.live-repos{margin-top:3.2rem;max-width:56rem}
+/* ===== live GitHub numbers: "Recently updated" cards =====
+   Same editorial language as the project grid: hard borders, flat
+   paper, offset shadows, mono kickers. First card spans wide. */
+.live-repos{margin-top:3.6rem}
 .live-repos[hidden]{display:none}
-.live-repos h3{font-family:var(--serif);font-weight:900;font-size:1.55rem;line-height:1.15;margin:0 0 .4rem}
-.live-repos-note{color:var(--ink-soft);margin:0 0 1.2rem;max-width:64ch}
-.live-repos-status{font-family:var(--mono);font-size:.85rem;font-weight:600;letter-spacing:.06em;color:var(--ink-soft);margin:0}
+.live-repos-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:.8rem 2.5rem;margin-bottom:1.6rem}
+.live-repos-head .eyebrow{margin-bottom:.7rem}
+.live-repos h3{font-family:var(--serif);font-weight:900;font-size:clamp(1.7rem,3.4vw,2.3rem);line-height:1.12;margin:0}
+.live-repos-note{color:var(--ink-soft);margin:.55rem 0 0;max-width:56ch}
+.live-repos-all{position:relative;display:inline-flex;align-items:center;min-height:44px;font-family:var(--mono);font-weight:600;font-size:.92rem;color:var(--ink);text-decoration:none;padding-bottom:.15rem}
+.live-repos-all::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:3px;background:var(--accent);transform:scaleX(0);transform-origin:100% 50%;transition:transform 280ms var(--ease-out)}
+.live-repos-all:hover::after,.live-repos-all:focus-visible::after{transform:scaleX(1);transform-origin:0 50%}
+
+/* loading / fallback: a quiet dashed card with an orbiting dot */
+.live-repos-status{display:flex;align-items:center;gap:.8rem;border:3px dashed var(--ink-soft);background:#fbf8ef;padding:1.15rem 1.35rem;font-family:var(--mono);font-size:.88rem;font-weight:600;letter-spacing:.04em;color:var(--ink-soft);margin:0}
 .live-repos-status[hidden]{display:none}
-.live-repos-list{list-style:none;margin:0;padding:0;border-top:2px dashed var(--ink-soft)}
-.live-repos-list li{display:flex;justify-content:space-between;align-items:baseline;gap:1rem 2rem;padding:.95rem 0;border-bottom:2px dashed var(--ink-soft)}
-.live-repos-list a{font-family:var(--mono);font-weight:600;font-size:1rem;color:var(--ink);text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px;overflow-wrap:anywhere}
-.live-repos-list a:hover,.live-repos-list a:focus-visible{color:var(--accent-dark)}
-.live-repos-list p{color:var(--ink-soft);margin:.25rem 0 0;max-width:60ch}
-.live-repos-list small{flex:none;font-family:var(--mono);font-size:.78rem;font-weight:600;letter-spacing:.05em;color:var(--ink-soft);text-align:right}
-@media (max-width:560px){
-  .live-repos{margin-top:2.6rem}
-  .live-repos-list li{flex-direction:column;gap:.35rem;padding:.85rem 0}
-  .live-repos-list small{text-align:left}
-  .live-repos-list a{display:inline-flex;align-items:center;min-height:44px}
+.live-repos-status::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:var(--amber);border:2px solid var(--ink);animation:live-pulse 1.1s ease-in-out infinite}
+.live-repos-status.is-fallback{font-family:var(--sans);font-size:1rem;font-weight:400;letter-spacing:0;color:var(--ink)}
+.live-repos-status.is-fallback::before{animation:none;background:var(--accent)}
+.live-repos-status a{font-weight:600}
+@keyframes live-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.45)}}
+
+.live-repos-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:1.4rem}
+.live-repos-list li{display:flex;min-width:0}
+.live-repo-card{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;gap:.55rem;border:3px solid var(--ink);background:#fbf8ef;color:var(--ink);text-decoration:none;padding:1.35rem 1.5rem;transition:transform 220ms var(--ease-out),box-shadow 220ms var(--ease-out)}
+.live-repo-card::after{content:"↗";position:absolute;top:1rem;right:1.25rem;font-family:var(--mono);font-weight:600;font-size:1.05rem;color:var(--accent-dark);transition:transform 220ms var(--ease-out)}
+.live-repo-card:hover,.live-repo-card:focus-visible{transform:translateY(-5px);box-shadow:8px 8px 0 var(--ink);color:var(--ink)}
+.live-repo-card:hover::after,.live-repo-card:focus-visible::after{transform:translate(3px,-3px)}
+.live-repo-card:active{transform:translateY(-2px);box-shadow:5px 5px 0 var(--ink)}
+.live-repos-list li:first-child .live-repo-card{background:var(--paper-deep)}
+.live-repo-kicker{font-family:var(--mono);font-size:.75rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-dark)}
+.live-repo-name{font-family:var(--serif);font-weight:600;font-size:1.45rem;line-height:1.18;padding-right:1.8rem;overflow-wrap:anywhere;transition:transform 280ms var(--ease-out)}
+.live-repo-card:hover .live-repo-name{transform:translateX(4px)}
+.live-repo-desc{color:var(--ink-soft);line-height:1.55;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden;overflow-wrap:anywhere}
+.live-repo-desc.is-empty{font-family:var(--serif);font-style:italic}
+.live-repo-meta{margin-top:auto;padding-top:.9rem;display:flex;flex-wrap:wrap;align-items:center;gap:.45rem 1.4rem;font-family:var(--mono);font-size:.8rem;color:var(--ink-soft)}
+.live-repo-lang{display:inline-flex;align-items:center;gap:.45rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+.live-repo-dot{flex:none;width:11px;height:11px;border-radius:50%;border:2px solid var(--ink)}
+.live-repo-meta time strong{color:var(--accent-dark);font-weight:600}
+
+@media (min-width:720px){
+  .live-repos-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6rem}
+  .live-repos-list li:first-child{grid-column:span 2}
+  .live-repos-list li:first-child .live-repo-card{background:var(--paper-deep);box-shadow:10px 10px 0 var(--ink);padding:1.7rem 2rem}
+  .live-repos-list li:first-child .live-repo-card:hover,
+  .live-repos-list li:first-child .live-repo-card:focus-visible{box-shadow:14px 14px 0 var(--accent)}
+  .live-repos-list li:first-child .live-repo-name{font-size:2rem;font-weight:900}
+  .live-repos-list li:first-child .live-repo-desc{max-width:72ch;font-size:1.08rem}
 }
-@media (prefers-reduced-motion:no-preference){
-  .live-repos-list li{animation:mo-fade .45s ease both}
+@media (max-width:560px){
+  .live-repos{margin-top:2.8rem}
+  .live-repos-head{margin-bottom:1.3rem}
+  .live-repo-card{padding:1.15rem 1.2rem}
+  .live-repo-name{font-size:1.3rem}
+  .live-repos-status{padding:1rem 1.1rem}
+}
+
+/* cascade in when the section enters the viewport (JS adds .is-inview);
+   without JS-driven hiding the cards are simply present */
+.js .live-repos-list li{opacity:0;transform:translateY(20px) rotate(.4deg);transition:opacity 650ms var(--ease-out),transform 650ms var(--ease-out);transition-delay:calc(var(--i,0)*75ms)}
+.js .live-repos.is-inview .live-repos-list li{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  .live-repos-status::before{animation:none}
+  .live-repo-card,.live-repo-card::after,.live-repo-name,.live-repos-all::after{transition:none}
+  .live-repo-card:hover,.live-repo-card:active{transform:none}
+  .live-repo-card:hover::after,.live-repo-card:hover .live-repo-name{transform:none}
+  .js .live-repos-list li{opacity:1;transform:none;transition:opacity .3s ease}
 }
