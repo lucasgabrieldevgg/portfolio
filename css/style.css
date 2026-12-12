@@ -674,11 +674,6 @@ h1 { font-size: clamp(2.9rem, 7.4vw, 5.7rem); }
    visible continuous motion on small screens, gentle reduced-motion ===== */
 svg{flex:none}
 .brand-mark,.contact-list svg{flex:none;aspect-ratio:1}
-html:not(.mo-play) .hero .eyebrow,html:not(.mo-play) .hero .eyebrow-rule,
-html:not(.mo-play) .word-inner,html:not(.mo-play) .hero-panel,
-html:not(.mo-play) .panel-list li,html:not(.mo-play) .panel-foot,
-html:not(.mo-play) .hero-text>.hero-lede,html:not(.mo-play) .hero-text>.hero-actions,
-html:not(.mo-play) .hero-text>.hero-stats,html:not(.mo-play) .hero-orbit{animation-play-state:paused}
 .js .reveal{opacity:0}
 .js .reveal.is-visible{opacity:1}
 .btn:active::before,.contact-list a:active::before{transform:scaleX(1)}
@@ -798,4 +793,13 @@ html:not(.mo-play) .hero-text>.hero-stats,html:not(.mo-play) .hero-orbit{animati
 }
 @media (prefers-reduced-motion:reduce){
   .orbit-core{animation:none}
+}
+/* ===== causa raiz (2026-12-12): nenhum loop depende de classe JS =====
+   O gate que pausava animações até o JS adicionar uma classe (rAF/timer)
+   foi removido: no webview do celular o timer/rAF pode nunca disparar e
+   a primeira tela congelava. Loops rodam só com CSS; entrance usa os
+   animation-delay que já existiam. prefers-reduced-motion continua
+   desligando os loops nas regras acima. */
+@media (prefers-reduced-motion: no-preference){
+.orbit-ring-a,.orbit-planet-a,.orbit-planet-b,.orbit-core,.marquee-track,.galaxia-orbit{animation-play-state:running}
 }

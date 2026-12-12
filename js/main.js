@@ -9,11 +9,9 @@
 
   var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  /* Hero choreography starts only after first paint, so it is not already
-     finished by the time a phone shows the page. */
-  var playHero = function () { document.documentElement.classList.add("mo-play"); };
-  if (reducedMotion) playHero();
-  else requestAnimationFrame(function () { requestAnimationFrame(function () { setTimeout(playHero, 140); }); });
+  /* Hero entrance/loops are pure CSS (animation-delay + infinite loops):
+     no JS class gates them, so a frozen rAF/timer in a phone webview can
+     never freeze the first screen. */
 
   /* ---- Hero title: split into masked words (keeps <em> styling) ---- */
   var title = document.getElementById("hero-title");
