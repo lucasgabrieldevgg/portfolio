@@ -773,3 +773,29 @@ html:not(.mo-play) .hero-text>.hero-stats,html:not(.mo-play) .hero-orbit{animati
 }
 
 .footer-brand{display:flex;align-items:center;gap:.55rem}.footer-brand img{border-radius:7px;flex:none}
+
+/* ===== vida visível na primeira tela =====
+   Owner feedback (2026-12-12): on his phone the first screen looked
+   frozen — the orbit sat faint in the top-right corner, mostly off
+   screen, turning too slowly to notice. The orbit is the signature,
+   so it now lives inside the mobile fold: bigger planets, stronger
+   rings, a full turn in seconds (not half a minute), pulsing core. */
+.orbit-core{animation:core-pulse 2.4s ease-in-out infinite}
+@keyframes core-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.38)}}
+.orbit-planet-a{animation-duration:16s}
+.orbit-planet-b{animation-duration:11s}
+@media (max-width:640px){
+  .hero-orbit{--orbit-size:min(330px,88vw);right:-118px;top:-58px;opacity:1}
+  .orbit-ring{border-width:2.5px;opacity:.3}
+  .orbit-ring-b{opacity:.22}
+  .orbit-ring-a{animation-duration:22s}
+  .orbit-core{width:30px;height:30px;margin:-15px 0 0 -15px}
+  .orbit-planet-a{width:27px;height:27px;left:calc(50% - 13.5px);top:-13.5px;
+    transform-origin:13.5px calc(var(--orbit-size)/2 + 13.5px);animation-duration:8s}
+  .orbit-planet-b{width:20px;height:20px;left:calc(50% - 10px);top:calc(17% - 10px);
+    background:var(--amber);
+    transform-origin:10px calc(var(--orbit-size)*.33 + 10px);animation-duration:5.5s}
+}
+@media (prefers-reduced-motion:reduce){
+  .orbit-core{animation:none}
+}
