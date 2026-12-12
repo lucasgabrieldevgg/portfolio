@@ -403,3 +403,261 @@ p, li { text-wrap: pretty; }
 @media (prefers-reduced-motion: reduce) {
   .filter-btn:active, .contact-list a:active { transform: none; }
 }
+
+/* ============================================================
+   Award motion pass — signature: "órbita editorial"
+   Everything settles into orbit around the amber core: masked
+   word reveals, rings turning slowly, hard shadows landing.
+   One easing (--ease-out); 120ms press / 200ms hover / 400ms+
+   entrances. transform + opacity only.
+   ============================================================ */
+
+/* ---------- Reading progress ---------- */
+.scroll-progress {
+  position: fixed; inset: 0 0 auto 0; height: 4px; z-index: 30;
+  background: transparent; pointer-events: none;
+}
+.scroll-progress span {
+  display: block; height: 100%; background: var(--accent);
+  transform: scaleX(0); transform-origin: 0 50%;
+}
+.scroll-progress span::after {
+  content: ""; position: absolute; right: 0; top: 50%;
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--amber); border: 2px solid var(--ink);
+  transform: translate(50%, -50%);
+}
+
+/* ---------- Hero choreography ---------- */
+.hero { position: relative; overflow: clip; }
+.hero-text, .hero-panel { position: relative; z-index: 1; }
+h1 { font-size: clamp(2.9rem, 7.4vw, 5.7rem); }
+.hero { padding-top: clamp(2.2rem, 5.5vw, 4.2rem); }
+
+/* eyebrow rule draws itself, label follows */
+.hero .eyebrow { animation: fade-in 500ms var(--ease-out) 60ms both; }
+.hero .eyebrow-rule { transform-origin: 0 50%; animation: rule-draw 650ms var(--ease-out) 60ms both; }
+@keyframes rule-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* title: word-by-word masked reveal (spans added by JS) */
+.hero-text > h1 { animation: none; }
+.word-mask {
+  display: inline-block; overflow: hidden; vertical-align: bottom;
+  padding-bottom: 0.14em; margin-bottom: -0.14em; /* room for descenders */
+}
+.word-inner {
+  display: inline-block; transform-origin: 0 100%;
+  animation: word-rise 780ms var(--ease-out) both;
+  animation-delay: calc(160ms + var(--i, 0) * 65ms);
+}
+@keyframes word-rise {
+  from { opacity: 0; transform: translateY(112%) rotate(4deg); }
+  to { opacity: 1; transform: translateY(0) rotate(0deg); }
+}
+.hero-text > .hero-lede { animation-delay: 620ms; }
+.hero-text > .hero-actions { animation-delay: 740ms; }
+.hero-text > .hero-stats { animation: rise-in 700ms var(--ease-out) 860ms both; }
+
+/* panel lands like a card set down on the desk */
+.hero-panel { animation: panel-land 900ms var(--ease-out) 480ms both; }
+@keyframes panel-land {
+  from { opacity: 0; transform: translateY(34px) rotate(1.6deg); }
+  to { opacity: 1; transform: translateY(0) rotate(0deg); }
+}
+.panel-list li { animation: rise-in 600ms var(--ease-out) both; }
+.panel-list li:nth-child(1) { animation-delay: 700ms; }
+.panel-list li:nth-child(2) { animation-delay: 800ms; }
+.panel-list li:nth-child(3) { animation-delay: 900ms; }
+.panel-foot { animation: fade-in 700ms var(--ease-out) 1050ms both; }
+
+/* decorative orbit behind the hero (parallax via --px/--py from JS) */
+.hero-orbit {
+  --orbit-size: min(560px, 72vw);
+  position: absolute; z-index: 0; pointer-events: none;
+  width: var(--orbit-size); height: var(--orbit-size);
+  right: calc(var(--orbit-size) * -0.28); top: -6rem;
+  translate: calc(var(--px, 0) * 16px) calc(var(--py, 0) * 12px + var(--sy, 0) * 1px);
+  animation: orbit-in 1400ms var(--ease-out) 300ms both;
+}
+@keyframes orbit-in { from { opacity: 0; transform: scale(0.86) rotate(-8deg); } to { opacity: 1; transform: scale(1) rotate(0deg); } }
+.orbit-ring { position: absolute; border-radius: 50%; border: 2px solid var(--ink); opacity: 0.14; }
+.orbit-ring-a { inset: 0; border-style: dashed; animation: orbit-turn 90s linear infinite; }
+.orbit-ring-b { inset: 17%; opacity: 0.1; }
+.orbit-core {
+  position: absolute; left: 50%; top: 50%; width: 26px; height: 26px;
+  margin: -13px 0 0 -13px; border-radius: 50%; background: var(--amber);
+  border: 3px solid var(--ink); opacity: 0.9;
+}
+.orbit-planet { position: absolute; border-radius: 50%; border: 3px solid var(--ink); }
+.orbit-planet-a {
+  width: 20px; height: 20px; left: calc(50% - 10px); top: -10px;
+  background: var(--accent);
+  transform-origin: 10px calc(var(--orbit-size) / 2 + 10px);
+  animation: orbit-turn 26s linear infinite;
+}
+.orbit-planet-b {
+  width: 14px; height: 14px; left: calc(50% - 7px); top: calc(17% - 7px);
+  background: var(--paper);
+  transform-origin: 7px calc(var(--orbit-size) * 0.33 + 7px);
+  animation: orbit-turn 17s linear infinite reverse;
+}
+
+/* hero counters */
+.hero-stats {
+  list-style: none; display: flex; flex-wrap: wrap; gap: 0.6rem 2.2rem;
+  margin: 2.1rem 0 0; padding: 1.1rem 0 0; border-top: 2px dashed var(--ink-soft);
+  max-width: 38rem;
+}
+.hero-stats li { display: flex; align-items: baseline; gap: 0.55rem; }
+.hero-stats strong {
+  font-family: var(--serif); font-weight: 900; font-size: 2rem; line-height: 1;
+  color: var(--accent-dark); font-variant-numeric: tabular-nums;
+}
+.hero-stats small {
+  font-family: var(--mono); font-size: 0.78rem; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft);
+}
+
+/* ---------- Marquee ---------- */
+.marquee {
+  background: var(--ink); color: var(--paper); overflow: hidden;
+  border-bottom: 3px solid var(--line); padding: 0.85rem 0;
+}
+.marquee-track { display: flex; width: max-content; animation: marquee-slide 26s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee-group {
+  display: flex; align-items: center; gap: 1.6rem; padding-right: 1.6rem;
+  font-family: var(--mono); font-weight: 600; font-size: 0.92rem;
+  letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap;
+}
+.marquee-star { color: var(--amber); font-size: 0.8rem; }
+@keyframes marquee-slide { to { transform: translateX(-50%); } }
+
+/* ---------- Buttons: fill sweep + magnetic (JS, desktop) ---------- */
+.btn { position: relative; isolation: isolate; overflow: hidden; will-change: transform; }
+.btn::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  transform: scaleX(0); transform-origin: 0 50%;
+  transition: transform 320ms var(--ease-out);
+}
+.btn:hover::before, .btn:focus-visible::before { transform: scaleX(1); }
+.btn-solid::before { background: var(--accent-dark); }
+.btn-solid:hover { background: var(--ink); }
+.btn-outline::before { background: var(--ink); }
+.btn-outline:hover { background: transparent; color: var(--paper); }
+
+/* ---------- Animated underlines ---------- */
+.site-nav a, .project-links a { position: relative; border-bottom: none; }
+.site-nav a::after, .project-links a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 3px;
+  background: var(--accent); transform: scaleX(0); transform-origin: 100% 50%;
+  transition: transform 280ms var(--ease-out);
+}
+.project-links a { text-decoration: none; }
+.project-links a::after { bottom: 6px; height: 2px; background: currentColor; }
+.site-nav a:hover::after, .site-nav a:focus-visible::after, .site-nav a.is-current::after,
+.project-links a:hover::after, .project-links a:focus-visible::after {
+  transform: scaleX(1); transform-origin: 0 50%;
+}
+.projects-more a, .site-footer a {
+  text-decoration-thickness: 2px;
+  transition: color 200ms ease, text-decoration-color 200ms ease;
+}
+.projects-more a:hover, .site-footer a:hover { text-decoration-color: var(--amber); }
+
+/* brand planet orbits on hover */
+.brand-mark .brand-planet { transform-origin: 32px 32px; }
+.brand:hover .brand-mark .brand-planet { animation: orbit-turn 1.6s var(--ease-out); }
+
+/* ---------- Scroll narrative: settle, don't just fade ---------- */
+.js .reveal {
+  transform: translateY(30px) rotate(0.5deg);
+  transition: opacity 750ms var(--ease-out), transform 750ms var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.js .reveal.is-visible { transform: translateY(0) rotate(0deg); }
+@media (min-width: 720px) {
+  .js .project-offset.reveal { transform: translateY(calc(1.6rem + 30px)) rotate(0.5deg); }
+  .js .project-offset.reveal.is-visible { transform: translateY(1.6rem) rotate(0deg); }
+}
+/* section eyebrow rules draw when their head arrives */
+.js .reveal .eyebrow-rule, .js .eyebrow.reveal .eyebrow-rule {
+  transform: scaleX(0); transform-origin: 0 50%;
+  transition: transform 650ms var(--ease-out) 180ms;
+}
+.js .reveal.is-visible .eyebrow-rule, .js .eyebrow.reveal.is-visible .eyebrow-rule { transform: scaleX(1); }
+
+/* stack group top bar sweeps across */
+.stack-group { position: relative; }
+.stack-group::before {
+  content: ""; position: absolute; top: -6px; left: 0; right: 0; height: 6px;
+  background: var(--amber); transform: scaleX(0); transform-origin: 0 50%;
+  transition: transform 700ms var(--ease-out) 200ms;
+}
+.js .stack-group.reveal.is-visible::before { transform: scaleX(1); }
+.stack-group li { transition: transform 200ms var(--ease-out), color 200ms ease; }
+.stack-group li:hover { transform: translateX(5px); color: var(--ink); }
+
+/* project cards: lift + tilt (JS vars), tags pop in sequence */
+.project { transform-style: preserve-3d; }
+.project:hover { transform: translateY(-6px); }
+@media (min-width: 720px) {
+  .project-offset:hover { transform: translateY(calc(1.6rem - 6px)); }
+}
+.project.is-tilting { transition: transform 90ms linear, box-shadow 220ms var(--ease-out); }
+.project .tags li { transition: transform 200ms var(--ease-out), background-color 200ms ease, color 200ms ease; }
+.project:hover .tags li { transform: translateY(-2px); }
+.project:hover .tags li:nth-child(2) { transition-delay: 40ms; }
+.project:hover .tags li:nth-child(3) { transition-delay: 80ms; }
+.project h3 { transition: transform 280ms var(--ease-out); }
+.project:hover h3 { transform: translateX(4px); }
+
+/* filter buttons: press + active pop */
+.filter-btn.is-active { animation: chip-pop 320ms var(--ease-out); }
+@keyframes chip-pop { 0% { transform: scale(0.94); } 60% { transform: scale(1.04); } 100% { transform: scale(1); } }
+
+/* GaláxiaTop orbit: parallax drift + pulsing planets */
+.galaxia-orbit { translate: 0 calc(var(--sy, 0) * 1px); }
+.galaxia { overflow: clip; }
+
+/* contact cards: paper fill sweeps in */
+.contact-list a { position: relative; isolation: isolate; overflow: hidden; }
+.contact-list a::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; background: var(--paper);
+  transform: scaleX(0); transform-origin: 0 50%;
+  transition: transform 340ms var(--ease-out);
+}
+.contact-list a:hover, .contact-list a:focus-visible { background: transparent; }
+.contact-list a:hover::before, .contact-list a:focus-visible::before { transform: scaleX(1); }
+.contact-list svg { transition: transform 300ms var(--ease-out); }
+.contact-list a:hover svg { transform: rotate(-8deg) scale(1.12); }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 560px) {
+  .hero-orbit { --orbit-size: min(340px, 88vw); top: -7.5rem; right: -9rem; opacity: 0.55; }
+  .hero-stats { gap: 0.5rem 1.4rem; }
+  .hero-stats strong { font-size: 1.6rem; }
+  .marquee-group { font-size: 0.82rem; gap: 1.2rem; padding-right: 1.2rem; }
+}
+
+/* ---------- Reduced motion: spectacle off, usability on ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress { display: none; }
+  .hero .eyebrow, .hero .eyebrow-rule, .word-inner, .hero-panel,
+  .panel-list li, .panel-foot, .hero-text > .hero-stats, .hero-orbit,
+  .orbit-ring-a, .orbit-planet-a, .orbit-planet-b,
+  .brand:hover .brand-mark .brand-planet, .filter-btn.is-active { animation: none; }
+  .word-inner { opacity: 1; transform: none; }
+  .hero .eyebrow-rule { transform: none; }
+  .marquee-track { animation: none; transform: none; }
+  .hero-orbit, .galaxia-orbit { translate: none; }
+  .btn::before, .contact-list a::before,
+  .site-nav a::after, .project-links a::after,
+  .stack-group::before, .stack-group li, .project .tags li, .project h3,
+  .contact-list svg { transition: none; }
+  .js .reveal .eyebrow-rule, .js .eyebrow.reveal .eyebrow-rule { transform: none; transition: none; }
+  .stack-group::before { transform: scaleX(1); }
+  .project:hover, .project-offset:hover, .stack-group li:hover,
+  .project:hover .tags li, .project:hover h3, .contact-list a:hover svg { transform: none; }
+}
