@@ -286,7 +286,12 @@
 #galaxia-sound[aria-pressed="false"]{opacity:.62}
 #galaxia-sound[aria-pressed="false"] .gs-waves{display:none}
 #galaxia-sound[aria-pressed="true"] .gs-off{display:none}
-@media(max-width:560px){#galaxia-sound{padding:10px}#galaxia-sound span{display:none}}
+@media(max-width:560px){#galaxia-sound{padding:10px}#galaxia-sound span{display:none}
+/* clearance: the fixed corner button must never cover the hero CTAs or
+   the last links — inset the actions past the button and let the page
+   scroll its final content clear of it */
+.hero-actions{margin-left:56px}
+body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}}
 </style>
 <button id="galaxia-sound" type="button" aria-pressed="true" aria-label="Desativar sons da interface" title="Sons da interface">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path class="gs-waves" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="gs-waves" d="M18.4 5.6a9 9 0 0 1 0 12.8"/><path class="gs-off" d="m16 9 6 6M22 9l-6 6"/></svg>
