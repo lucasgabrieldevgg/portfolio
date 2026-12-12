@@ -44,22 +44,175 @@
     splitNode(title);
   }
 
-  /* ---- Hero counters ---- */
-  var counters = document.querySelectorAll(".count[data-count]");
-  if (counters.length && !reducedMotion) {
-    counters.forEach(function (el) {
-      var target = parseInt(el.getAttribute("data-count"), 10) || 0;
-      var start = null, duration = 1100, delay = 900;
-      el.textContent = "0";
-      var tick = function (now) {
-        if (start === null) start = now;
-        var t = Math.min(1, Math.max(0, (now - start - delay) / duration));
-        var eased = 1 - Math.pow(1 - t, 3);
-        el.textContent = String(Math.round(target * eased));
-        if (t < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
+  /* ---- Hero counters + live GitHub numbers ----
+     The first counter ("public projects") and the "Recently updated" list
+     come from the public GitHub API (no key needed). Everything degrades
+     gracefully: fresh cache (6h) is used as-is, stale cache shows instantly
+     while a refresh runs, and if the network/API fails the numbers baked
+     into the HTML stay on screen — never zeroed, never blocking render.
+     The other counters (agent tools, featured builds) are curated facts
+     the API cannot know, so they stay embedded. */
+  var LIVE_CACHE_KEY = "galaxia-github-live-v1";
+  var LIVE_CACHE_TTL = 6 * 60 * 60 * 1000; /* 6 hours */
+  var liveCounter = document.querySelector('.count[data-live="public-projects"]');
+  var liveSection = document.getElementById("live-repos");
+
+  var readLiveCache = function () {
+    try {
+      var raw = localStorage.getItem(LIVE_CACHE_KEY);
+      if (!raw) return null;
+      var data = JSON.parse(raw);
+      if (!data || typeof data.ts !== "number" ||
+          typeof data.count !== "number" || data.count <= 0 ||
+          !Array.isArray(data.repos)) return null;
+      return data;
+    } catch (e) { return null; }
+  };
+  var liveCache = readLiveCache();
+  if (liveCounter && liveCache) {
+    liveCounter.setAttribute("data-count", String(liveCache.count));
+  }
+
+  var animateCount = function (el, target, duration, delay, fromZero) {
+    el._target = target;
+    if (reducedMotion) { el.textContent = String(target); return; }
+    if (el._raf) cancelAnimationFrame(el._raf);
+    var from = fromZero ? 0 : (parseInt(el.textContent, 10) || 0);
+    if (fromZero) el.textContent = "0";
+    var start = null;
+    var tick = function (now) {
+      if (start === null) start = now;
+      var t = Math.min(1, Math.max(0, (now - start - delay) / duration));
+      var eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = String(Math.round(from + (target - from) * eased));
+      if (t < 1) el._raf = requestAnimationFrame(tick);
+      else el._raf = null;
+    };
+    el._raf = requestAnimationFrame(tick);
+  };
+
+  /* Counters start right away with the embedded/cached value — the
+     animation never waits on the network. Live data, when it lands,
+     just eases the number from wherever it is to the real one. */
+  document.querySelectorAll(".count[data-count]").forEach(function (el) {
+    var target = parseInt(el.getAttribute("data-count"), 10) || 0;
+    if (reducedMotion) { el._target = target; el.textContent = String(target); }
+    else animateCount(el, target, 1100, 900, true);
+  });
+
+  var renderLiveRepos = function (repos) {
+    if (!liveSection || !repos.length) return false;
+    var list = liveSection.querySelector(".live-repos-list");
+    var status = liveSection.querySelector(".live-repos-status");
+    list.textContent = "";
+    repos.forEach(function (repo) {
+      /* Built with textContent only: names/descriptions come from the
+         API and must never be parsed as HTML. */
+      var li = document.createElement("li");
+      var main = document.createElement("div");
+      var link = document.createElement("a");
+      link.href = repo.url;
+      link.rel = "noopener";
+      link.textContent = repo.name;
+      main.appendChild(link);
+      if (repo.description) {
+        var desc = document.createElement("p");
+        desc.textContent = repo.description;
+        main.appendChild(desc);
+      }
+      var meta = document.createElement("small");
+      var when = new Date(repo.pushedAt);
+      var dateText = isNaN(when.getTime()) ? "" :
+        when.toLocaleDateString("en-US",
+          { month: "short", day: "numeric", year: "numeric" });
+      meta.textContent = [repo.language, dateText ? "updated " + dateText : ""]
+        .filter(Boolean).join(" · ");
+      li.appendChild(main);
+      li.appendChild(meta);
+      list.appendChild(li);
     });
+    if (status) status.hidden = true;
+    liveSection.hidden = false;
+    return true;
+  };
+
+  var applyLiveData = function (data) {
+    if (liveCounter && data.count > 0 && liveCounter._target !== data.count) {
+      liveCounter.setAttribute("data-count", String(data.count));
+      animateCount(liveCounter, data.count, 600, 0, false);
+    }
+    renderLiveRepos(data.repos || []);
+  };
+
+  var fetchJson = function (url) {
+    var controller = "AbortController" in window ? new AbortController() : null;
+    var timer = controller ? setTimeout(function () { controller.abort(); }, 6000) : null;
+    return fetch(url, controller ? { signal: controller.signal } : undefined)
+      .then(function (res) {
+        if (timer) clearTimeout(timer);
+        if (!res.ok) throw new Error("GitHub API " + res.status);
+        return res.json();
+      }, function (err) {
+        if (timer) clearTimeout(timer);
+        throw err;
+      });
+  };
+
+  var refreshLiveData = function () {
+    var userP = fetchJson("https://api.github.com/users/lucasgabrieldevgg")
+      .then(function (u) { return u; }, function () { return null; });
+    var reposP = fetchJson(
+      "https://api.github.com/users/lucasgabrieldevgg/repos" +
+      "?per_page=100&type=owner&sort=pushed");
+    Promise.all([userP, reposP]).then(function (results) {
+      var user = results[0], repos = results[1];
+      if (!Array.isArray(repos) || !repos.length) throw new Error("no repos");
+      var own = repos.filter(function (r) { return r && !r.fork; });
+      var count = own.length;
+      /* Past 100 repos the list is truncated; the user record's total
+         (which includes forks) is then the closest honest number. */
+      if (repos.length >= 100 && user &&
+          typeof user.public_repos === "number" && user.public_repos > count) {
+        count = user.public_repos;
+      }
+      var recent = own
+        .filter(function (r) { return !r.archived && r.name !== "portfolio"; })
+        .sort(function (a, b) {
+          return String(b.pushed_at).localeCompare(String(a.pushed_at));
+        })
+        .slice(0, 6)
+        .map(function (r) {
+          return {
+            name: String(r.name || ""),
+            description: r.description ? String(r.description) : "",
+            language: r.language ? String(r.language) : "",
+            pushedAt: String(r.pushed_at || ""),
+            url: /^https:\/\/github\.com\/lucasgabrieldevgg\//.test(r.html_url || "")
+              ? r.html_url
+              : "https://github.com/lucasgabrieldevgg/" +
+                encodeURIComponent(String(r.name || ""))
+          };
+        })
+        .filter(function (r) { return r.name; });
+      var data = { ts: Date.now(), count: count, repos: recent };
+      try { localStorage.setItem(LIVE_CACHE_KEY, JSON.stringify(data)); }
+      catch (e) { /* private mode etc. — live data still applies */ }
+      applyLiveData(data);
+    }).catch(function () {
+      /* Rate limit / offline / API down: keep cache or embedded numbers.
+         Only the never-populated loading section disappears. */
+      if (liveSection && !liveCache) liveSection.hidden = true;
+    });
+  };
+
+  if (liveCache) {
+    /* Cached list paints immediately (fresh or stale); a stale cache
+       still refreshes in the background and eases to the new values. */
+    renderLiveRepos(liveCache.repos);
+    if (Date.now() - liveCache.ts >= LIVE_CACHE_TTL) refreshLiveData();
+  } else if (window.fetch) {
+    if (liveSection) liveSection.hidden = false; /* discreet loading line */
+    refreshLiveData();
   }
 
   /* ---- Reveal on scroll, staggered within each group ---- */

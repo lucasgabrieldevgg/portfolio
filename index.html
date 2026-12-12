@@ -52,7 +52,7 @@
           <a class="btn btn-outline" href="https://github.com/lucasgabrieldevgg" rel="noopener">GitHub profile</a>
         </p>
         <ul class="hero-stats" aria-label="Portfolio in numbers">
-          <li><strong><span class="count" data-count="8">8</span></strong><small>projects shown</small></li>
+          <li><strong><span class="count" data-count="34" data-live="public-projects">34</span></strong><small>public projects</small></li>
           <li><strong><span class="count" data-count="4">4</span></strong><small>agent tools</small></li>
           <li><strong><span class="count" data-count="2">2</span></strong><small>featured builds</small></li>
         </ul>
@@ -181,6 +181,15 @@
         <a href="https://github.com/lucasgabrieldevgg/security" rel="noopener">security review</a>,
         plus everything else at <a href="https://github.com/lucasgabrieldevgg" rel="noopener">github.com/lucasgabrieldevgg</a>.
       </p>
+
+      <!-- Live from the public GitHub API (no key). Hidden until data
+           arrives; if the API fails, it simply never appears. -->
+      <div class="live-repos" id="live-repos" hidden>
+        <h3>Recently updated on GitHub</h3>
+        <p class="live-repos-note">Straight from the GitHub API — this list updates itself whenever I push something new.</p>
+        <p class="live-repos-status" role="status">Loading the latest from GitHub…</p>
+        <ul class="live-repos-list"></ul>
+      </div>
     </section>
 
     <section class="section section-dark" id="about" aria-labelledby="about-title">

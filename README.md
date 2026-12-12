@@ -19,6 +19,10 @@ JavaScript (the page works fully with JavaScript disabled).
 - **Stack** — the tools that actually show up in my repositories.
 - **GaláxiaDev** — my dev YouTube channel (@galaxiadev): agents, tools and projects in public.
 - **Contact** — GitHub and YouTube.
+- **Live numbers** — the hero "public projects" counter and the
+  "Recently updated on GitHub" list come from the public GitHub API
+  (no key, cached 6h in `localStorage`); if the API is unreachable the
+  baked-in numbers stay and the list simply does not appear.
 
 ## Run it locally
 

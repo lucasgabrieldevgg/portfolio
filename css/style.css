@@ -693,3 +693,26 @@ html:not(.mo-play) .hero-text>.hero-stats,html:not(.mo-play) .hero-orbit{animati
   .btn,.project,.contact-list a{transition:opacity .25s ease,background-color .25s ease,color .25s ease}
 }
 @keyframes mo-fade{from{opacity:0}to{opacity:1}}
+
+/* ===== live GitHub numbers: "Recently updated" list ===== */
+.live-repos{margin-top:3.2rem;max-width:56rem}
+.live-repos[hidden]{display:none}
+.live-repos h3{font-family:var(--serif);font-weight:900;font-size:1.55rem;line-height:1.15;margin:0 0 .4rem}
+.live-repos-note{color:var(--ink-soft);margin:0 0 1.2rem;max-width:64ch}
+.live-repos-status{font-family:var(--mono);font-size:.85rem;font-weight:600;letter-spacing:.06em;color:var(--ink-soft);margin:0}
+.live-repos-status[hidden]{display:none}
+.live-repos-list{list-style:none;margin:0;padding:0;border-top:2px dashed var(--ink-soft)}
+.live-repos-list li{display:flex;justify-content:space-between;align-items:baseline;gap:1rem 2rem;padding:.95rem 0;border-bottom:2px dashed var(--ink-soft)}
+.live-repos-list a{font-family:var(--mono);font-weight:600;font-size:1rem;color:var(--ink);text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px;overflow-wrap:anywhere}
+.live-repos-list a:hover,.live-repos-list a:focus-visible{color:var(--accent-dark)}
+.live-repos-list p{color:var(--ink-soft);margin:.25rem 0 0;max-width:60ch}
+.live-repos-list small{flex:none;font-family:var(--mono);font-size:.78rem;font-weight:600;letter-spacing:.05em;color:var(--ink-soft);text-align:right}
+@media (max-width:560px){
+  .live-repos{margin-top:2.6rem}
+  .live-repos-list li{flex-direction:column;gap:.35rem;padding:.85rem 0}
+  .live-repos-list small{text-align:left}
+  .live-repos-list a{display:inline-flex;align-items:center;min-height:44px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .live-repos-list li{animation:mo-fade .45s ease both}
+}
