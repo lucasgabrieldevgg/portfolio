@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<title>Teste de animação — diagnóstico</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 16px;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: #17130C; color: #FBF8EF;
+    font-size: 18px; line-height: 1.45;
+  }
+  h1 { font-size: 28px; margin: 0 0 4px; }
+  p.sub { margin: 0 0 16px; color: #d8cfb8; }
+  .leitura {
+    background: #241d12; border: 2px solid #F2B33D; border-radius: 12px;
+    padding: 14px 16px; margin-bottom: 16px;
+  }
+  .leitura .linha { margin: 6px 0; word-break: break-word; }
+  .leitura b { color: #F2B33D; }
+  #veredito {
+    font-size: 22px; font-weight: 800; line-height: 1.35;
+    background: #FBF8EF; color: #17130C; border-radius: 12px;
+    padding: 14px 16px; margin-bottom: 16px;
+  }
+  .caixas { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  @media (min-width: 760px) { .caixas { grid-template-columns: 1fr 1fr 1fr; } }
+  .caixa {
+    background: #241d12; border: 2px solid #57492a; border-radius: 12px;
+    padding: 14px;
+  }
+  .caixa h2 { margin: 0 0 4px; font-size: 22px; }
+  .caixa p { margin: 0 0 12px; color: #d8cfb8; font-size: 16px; }
+  .pista {
+    position: relative; height: 96px; border-radius: 10px;
+    background: #0f0c07; overflow: hidden;
+  }
+  .bola {
+    position: absolute; top: 16px; left: 8px;
+    width: 64px; height: 64px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 30px; font-weight: 900; color: #17130C;
+  }
+  /* A: CSS puro, SEM nenhum gate de reduced-motion */
+  #bola-a { background: #F2B33D; animation: vai-e-vem 1s linear infinite alternate; }
+  /* B: CSS só dentro de no-preference (igual aos loops dos sites) */
+  #bola-b { background: #7ee2a0; }
+  @media (prefers-reduced-motion: no-preference) {
+    #bola-b { animation: vai-e-vem 1s linear infinite alternate; }
+  }
+  /* C: movida por JavaScript (requestAnimationFrame) */
+  #bola-c { background: #8ecbff; }
+  @keyframes vai-e-vem {
+    from { left: 8px; }
+    to   { left: calc(100% - 72px); }
+  }
+  .estado { margin-top: 10px; font-size: 17px; font-weight: 700; }
+  footer { margin-top: 18px; color: #a99e82; font-size: 15px; }
+</style>
+</head>
+<body>
+<h1>Teste de animação</h1>
+<p class="sub">Página de diagnóstico temporária. Espere 2 segundos sem tocar e leia o resultado abaixo — ou mande uma captura desta tela.</p>
+
+<div id="veredito">Medindo… espere 2 segundos.</div>
+
+<div class="leitura" id="leitura">
+  <div class="linha"><b>prefers-reduced-motion: reduce</b> = <span id="rm">medindo…</span></div>
+  <div class="linha"><b>prefers-reduced-motion: no-preference</b> = <span id="npr">medindo…</span></div>
+  <div class="linha"><b>Janela:</b> <span id="janela">medindo…</span></div>
+  <div class="linha"><b>Animações CSS rodando (getAnimations):</b> <span id="anims">medindo…</span></div>
+  <div class="linha"><b>Frames JS (requestAnimationFrame) em 2s:</b> <span id="frames">medindo…</span></div>
+  <div class="linha"><b>Página visível:</b> <span id="vis">medindo…</span></div>
+  <div class="linha"><b>Navegador (user agent):</b> <span id="ua">medindo…</span></div>
+</div>
+
+<div class="caixas">
+  <section class="caixa">
+    <h2>A — CSS puro</h2>
+    <p>Animação CSS sem nenhum gate. Tem que se mexer sempre.</p>
+    <div class="pista"><div class="bola" id="bola-a">A</div></div>
+    <div class="estado" id="estado-a">medindo…</div>
+  </section>
+  <section class="caixa">
+    <h2>B — CSS com gate</h2>
+    <p>Animação só em <code>no-preference</code>, igual aos loops dos sites. Para se o aparelho pede menos movimento.</p>
+    <div class="pista"><div class="bola" id="bola-b">B</div></div>
+    <div class="estado" id="estado-b">medindo…</div>
+  </section>
+  <section class="caixa">
+    <h2>C — JavaScript</h2>
+    <p>Movida por requestAnimationFrame. Para se o JS/rAF estiver estrangulado.</p>
+    <div class="pista"><div class="bola" id="bola-c">C</div></div>
+    <div class="estado" id="estado-c">medindo…</div>
+  </section>
+</div>
+
+<footer>Diagnóstico temporário do portfólio — será removido depois do teste.</footer>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var noPref = window.matchMedia('(prefers-reduced-motion: no-preference)');
+
+  $('rm').textContent = reduce.matches ? 'SIM (aparelho pede MENOS movimento)' : 'NÃO';
+  $('npr').textContent = noPref.matches ? 'SIM' : 'NÃO';
+  $('janela').textContent = window.innerWidth + ' × ' + window.innerHeight +
+    ' px, DPR ' + (window.devicePixelRatio || 1);
+  $('vis').textContent = document.visibilityState;
+  var ua = navigator.userAgent || '';
+  $('ua').textContent = ua.length > 140 ? ua.slice(0, 140) + '…' : ua;
+
+  // Caixa C via rAF + contador de frames
+  var bolaC = $('bola-c'), frames = 0, inicio = performance.now();
+  function tick(agora) {
+    frames++;
+    var pista = bolaC.parentElement.clientWidth;
+    var max = Math.max(0, pista - 80);
+    var t = ((agora - inicio) % 2000) / 2000;          // 0..1 em 2s
+    var vai = t < 0.5 ? t * 2 : (1 - t) * 2;           // vai e volta
+    bolaC.style.transform = 'translateX(' + (vai * max) + 'px)';
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+
+  function tempoAnimacao(el) {
+    if (!el.getAnimations) return null;
+    var lista = el.getAnimations();
+    if (!lista.length) return null;
+    var a = lista[0];
+    return { estado: a.playState, tempo: a.currentTime, total: lista.length };
+  }
+
+  var a0 = tempoAnimacao($('bola-a'));
+  var b0 = tempoAnimacao($('bola-b'));
+  var frames0 = frames;
+
+  function descrever(nome, antes, depois) {
+    if (!depois) return nome + ': SEM animação CSS aplicada';
+    var delta = (antes && depois.tempo != null && antes.tempo != null)
+      ? Math.round(depois.tempo - antes.tempo) : null;
+    if (depois.estado === 'running' && delta !== null && delta > 200) {
+      return nome + ': SE MEXENDO (currentTime avançou ' + delta + 'ms em 2s)';
+    }
+    return nome + ': PARADA (estado=' + depois.estado +
+      ', currentTime avançou ' + (delta === null ? '?' : delta) + 'ms em 2s)';
+  }
+
+  setTimeout(function () {
+    var a1 = tempoAnimacao($('bola-a'));
+    var b1 = tempoAnimacao($('bola-b'));
+    var framesDelta = frames - frames0;
+    var total = document.getAnimations ? document.getAnimations().length : '?';
+
+    $('anims').textContent = total + ' no total; A=' +
+      (a1 ? a1.estado : 'nenhuma') + ', B=' + (b1 ? b1.estado : 'nenhuma');
+    $('frames').textContent = framesDelta + (framesDelta > 10 ? ' (JS/rAF vivo)' : ' (JS/rAF estrangulado ou parado)');
+    $('vis').textContent = document.visibilityState;
+
+    var txtA = descrever('A (CSS puro)', a0, a1);
+    var txtB = descrever('B (CSS com gate)', b0, b1);
+    var txtC = 'C (JavaScript): ' + (framesDelta > 10
+      ? 'SE MEXENDO (' + framesDelta + ' frames em 2s)'
+      : 'PARADA (' + framesDelta + ' frames em 2s)');
+    $('estado-a').textContent = txtA;
+    $('estado-b').textContent = txtB;
+    $('estado-c').textContent = txtC;
+
+    var aMexe = txtA.indexOf('SE MEXENDO') !== -1;
+    var bMexe = txtB.indexOf('SE MEXENDO') !== -1;
+    var cMexe = framesDelta > 10;
+    var v;
+    if (aMexe && !bMexe && reduce.matches) {
+      v = 'RESULTADO: o aparelho reporta prefers-reduced-motion: reduce. ' +
+          'A se mexe, B (igual aos sites) fica parada. É isso que congela os loops.';
+    } else if (aMexe && bMexe && cMexe) {
+      v = 'RESULTADO: as três se mexem e reduced-motion está desligado. ' +
+          'O problema dos sites é outro (cache antigo ou código servido).';
+    } else if (!aMexe && !bMexe && !cMexe) {
+      v = 'RESULTADO: nada se mexe, nem CSS puro nem JS. ' +
+          'O navegador/webview está congelando animações (bateria, acessibilidade ou aba em segundo plano).';
+    } else if (aMexe && bMexe && !cMexe) {
+      v = 'RESULTADO: CSS se mexe, JS/rAF está estrangulado. ' +
+          'Loops em CSS puro deveriam funcionar; investigar cache/código servido dos sites.';
+    } else {
+      v = 'RESULTADO: combinação inesperada — A=' + (aMexe ? 'mexe' : 'parada') +
+          ', B=' + (bMexe ? 'mexe' : 'parada') + ', C=' + (cMexe ? 'mexe' : 'parada') +
+          ', reduce=' + (reduce.matches ? 'SIM' : 'NÃO') + '. Mande a captura desta tela.';
+    }
+    $('veredito').textContent = v;
+  }, 2000);
+})();
+</script>
+</body>
+</html>
