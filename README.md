@@ -1,9 +1,11 @@
-# Lucas Gabriel — Portfolio
+# Galáxia Dev GG — Lucas Gabriel's Portfolio
 
 **English** · [Português](README.pt-BR.md)
 
-Personal portfolio of **Lucas Gabriel**, a junior AI developer building AI
-agents and web projects in public. A static site with no build step, no
+Personal portfolio of **Lucas Gabriel** under his dev brand **Galáxia Dev GG**
+(the logo reads "Galaxia Dev", without the accent) — the developer
+counterpart of his GaláxiaTop YouTube channel. A junior AI developer
+building AI agents and web projects in public. A static site with no build step, no
 framework and no heavy images: plain HTML, CSS and a little progressive
 JavaScript (the page works fully with JavaScript disabled).
 
@@ -50,7 +52,9 @@ Solid colors with real contrast (WCAG AA text), Fraunces for display type,
 IBM Plex Sans/Mono for text and labels, an asymmetric left-aligned hero and
 an intentionally uneven project grid. No purple/blue gradients, no
 glassmorphism, no emoji as icons — inline SVG and CSS shapes only.
-Respects `prefers-reduced-motion` and keeps visible focus states.
+Motion is smooth and restrained: scroll reveals with a soft stagger,
+button/card micro-interactions and a slowly turning orbit mark — all of it
+disabled under `prefers-reduced-motion`. Visible focus states throughout.
 
 ## Next step
 

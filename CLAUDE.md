@@ -1,6 +1,12 @@
-# Portfolio — Lucas Gabriel
+# Portfolio — Galáxia Dev GG (Lucas Gabriel)
 
-Static portfolio site (no build step): `index.html` + `css/style.css` +
+Static portfolio site (no build step) for the owner's dev brand
+**Galáxia Dev GG** (logo text: "Galaxia Dev", no accent) — the developer
+counterpart of his GaláxiaTop YouTube channel. Base identity work on that
+existing GaláxiaTop/Galaxia Dev identity (orbit motif); do not invent a new
+personal logo from scratch — the owner rejected unrelated concepts.
+
+Site: `index.html` + `css/style.css` +
 `js/main.js`. Content is in English; the README has a Portuguese version
 (`README.pt-BR.md`). Keep it fast, accessible (semantic HTML, visible
 focus, `prefers-reduced-motion`) and usable without JavaScript — JS is

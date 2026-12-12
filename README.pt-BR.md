@@ -1,9 +1,11 @@
-# Lucas Gabriel — Portfólio
+# Galáxia Dev GG — Portfólio do Lucas Gabriel
 
 [English](README.md) · **Português**
 
-Portfólio pessoal de **Lucas Gabriel**, desenvolvedor júnior de IA que
-constrói agentes de IA e projetos web em público. Um site estático, sem
+Portfólio pessoal de **Lucas Gabriel** sob sua marca dev **Galáxia Dev GG**
+(no logo, "Galaxia Dev" sem acento) — a contrapartida dev do canal
+GaláxiaTop no YouTube. Desenvolvedor júnior de IA que constrói agentes de
+IA e projetos web em público. Um site estático, sem
 etapa de build, sem framework e sem imagens pesadas: HTML, CSS e um pouco
 de JavaScript progressivo (a página funciona por completo com o JavaScript
 desativado).
@@ -53,8 +55,9 @@ Cores sólidas com contraste de verdade (texto WCAG AA), Fraunces nos
 títulos, IBM Plex Sans/Mono no texto e nos rótulos, hero assimétrico com
 texto à esquerda e grade de projetos propositalmente irregular. Nada de
 gradiente roxo/azul, nada de glassmorphism, nada de emoji como ícone —
-só SVG inline e formas CSS. Respeita `prefers-reduced-motion` e mantém
-foco visível.
+só SVG inline e formas CSS. O movimento é suave e contido: reveals ao rolar com stagger leve,
+micro-interações em botões/cards e a marca orbital girando devagar — tudo
+desligado em `prefers-reduced-motion`. Foco visível em toda a página.
 
 ## Próximo passo
 

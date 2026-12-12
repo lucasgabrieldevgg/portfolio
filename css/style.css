@@ -1,4 +1,4 @@
-/* Lucas Gabriel — portfolio
+/* Galáxia Dev GG — Lucas Gabriel's portfolio
    Solid colors, editorial asymmetry, flat surfaces only.
    Palette: warm paper / near-black ink / burnt orange / amber. */
 
@@ -94,7 +94,10 @@ a:hover { color: var(--accent); }
 }
 .brand-mark { width: 2rem; height: 2rem; flex: none; }
 .brand-mark rect { fill: var(--ink); }
-.brand-mark path { fill: var(--amber); }
+.brand-mark .brand-core { fill: var(--amber); }
+.brand-mark .brand-orbit { fill: none; stroke: var(--paper); stroke-width: 3; }
+.brand-mark .brand-planet { fill: var(--accent); }
+.brand strong { color: var(--accent); }
 .site-nav { display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; }
 .site-nav a {
   color: var(--ink);
@@ -275,8 +278,9 @@ a:hover { color: var(--accent); }
 }
 
 /* ---------- Reveal on scroll (only when JS adds .js) ---------- */
-.js .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.5s ease, transform 0.5s ease; }
+.js .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); transition-delay: var(--reveal-delay, 0ms); will-change: opacity, transform; }
 .js .reveal.is-visible { opacity: 1; transform: none; }
+.js .reveal.reveal-done { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1); transition-delay: 0ms; will-change: auto; }
 
 /* ---------- Wider screens: asymmetry kicks in ---------- */
 @media (min-width: 720px) {
@@ -285,7 +289,7 @@ a:hover { color: var(--accent); }
   .project-featured { grid-column: span 2; padding: 2.4rem; }
   .project-wide { grid-column: span 2; }
   .project-offset { transform: translateY(1.6rem); }
-  .js .project-offset.reveal { transform: translateY(calc(1.6rem + 14px)); }
+  .js .project-offset.reveal { transform: translateY(calc(1.6rem + 22px)); }
   .js .project-offset.reveal.is-visible { transform: translateY(1.6rem); }
   .projects-more { margin-top: 3.6rem; }
 }
@@ -300,8 +304,51 @@ a:hover { color: var(--accent); }
   .galaxia-orbit { margin-left: 2rem; }
 }
 
+
+/* ---------- Motion polish: smooth, restrained, Apple-like easing ---------- */
+:root { --ease-out: cubic-bezier(0.22, 1, 0.36, 1); }
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes orbit-turn {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.hero-text > * { animation: rise-in 0.8s var(--ease-out) both; }
+.hero-text > *:nth-child(2) { animation-delay: 90ms; }
+.hero-text > *:nth-child(3) { animation-delay: 180ms; }
+.hero-text > *:nth-child(4) { animation-delay: 270ms; }
+.hero-panel { animation: rise-in 0.9s var(--ease-out) 220ms both; }
+.galaxia-orbit { animation: orbit-turn 60s linear infinite; transform-origin: 50% 50%; }
+
+.site-nav a { transition: color 0.25s ease, border-bottom-color 0.25s ease; }
+.btn { transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), background-color 0.25s ease, color 0.25s ease; }
+.btn:hover { transform: translate(-2px, -2px); }
+.btn-solid:hover { box-shadow: 9px 9px 0 var(--accent); }
+.btn:active { transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--accent); }
+.filter-btn { transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s var(--ease-out); }
+.filter-btn:hover { transform: translateY(-1px); }
+.filter-btn:active { transform: translateY(0); }
+.project { transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out); }
+.project:hover { transform: translateY(-4px); box-shadow: 8px 8px 0 var(--ink); }
+.project-featured:hover { box-shadow: 14px 14px 0 var(--accent); }
+@media (min-width: 720px) {
+  .project-offset:hover { transform: translateY(calc(1.6rem - 4px)); }
+}
+.contact-list a { transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s var(--ease-out); }
+.contact-list a:hover { transform: translateX(6px); }
+.project-links a, .projects-more a, .site-footer a { transition: color 0.2s ease; }
+.brand-mark { transition: transform 0.5s var(--ease-out); }
+.brand:hover .brand-mark { transform: rotate(-8deg) scale(1.05); }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
   .project-offset { transform: none; }
+  .hero-text > *, .hero-panel, .galaxia-orbit { animation: none; }
+  .btn, .filter-btn, .project, .contact-list a, .brand-mark, .site-nav a { transition: none; }
+  .btn:hover, .btn:active, .filter-btn:hover, .project:hover,
+  .project-offset:hover, .contact-list a:hover, .brand:hover .brand-mark { transform: none; }
 }

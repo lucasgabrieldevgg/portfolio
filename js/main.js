@@ -10,17 +10,22 @@
   var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // Reveal sections/cards as they enter the viewport.
-  var revealTargets = document.querySelectorAll(".project, .stack-group, .hero-panel");
+  var revealTargets = document.querySelectorAll(".project, .stack-group, .section-head, .about-text, .galaxia-text, .contact-list li");
   if (!reducedMotion && "IntersectionObserver" in window) {
     var observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
           entry.target.classList.add("is-visible");
+          entry.target.addEventListener("transitionend", function done() {
+            entry.target.classList.add("reveal-done");
+            entry.target.removeEventListener("transitionend", done);
+          });
           observer.unobserve(entry.target);
         }
       });
     }, { threshold: 0.12 });
-    revealTargets.forEach(function (el) {
+    revealTargets.forEach(function (el, i) {
+      el.style.setProperty("--reveal-delay", String((i % 4) * 70) + "ms");
       el.classList.add("reveal");
       observer.observe(el);
     });
