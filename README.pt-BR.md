@@ -3,8 +3,7 @@
 [English](README.md) · **Português**
 
 Portfólio pessoal de **Lucas Gabriel** sob sua marca dev **Galáxia Dev GG**
-(no logo, "Galaxia Dev" sem acento) — a contrapartida dev do canal
-GaláxiaTop no YouTube. Desenvolvedor júnior de IA que constrói agentes de
+(no logo, "Galaxia Dev" sem acento) — a casa do canal dev dele no YouTube, o GaláxiaDev (@galaxiadev). Desenvolvedor júnior de IA que constrói agentes de
 IA e projetos web em público. Um site estático, sem
 etapa de build, sem framework e sem imagens pesadas: HTML, CSS e um pouco
 de JavaScript progressivo (a página funciona por completo com o JavaScript
@@ -19,8 +18,7 @@ desativado).
   categoria.
 - **Sobre** — trajetória honesta, sem títulos inflados.
 - **Stack** — as ferramentas que realmente aparecem nos meus repositórios.
-- **GaláxiaTop** — meu canal no YouTube sobre curiosidades e easter eggs
-  de games.
+- **GaláxiaDev** — meu canal dev no YouTube (@galaxiadev): agentes, ferramentas e projetos em público.
 - **Contato** — GitHub e YouTube.
 
 ## Rodar localmente

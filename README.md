@@ -4,7 +4,7 @@
 
 Personal portfolio of **Lucas Gabriel** under his dev brand **Galáxia Dev GG**
 (the logo reads "Galaxia Dev", without the accent) — the developer
-counterpart of his GaláxiaTop YouTube channel. A junior AI developer
+home of his dev YouTube channel, GaláxiaDev (@galaxiadev). A junior AI developer
 building AI agents and web projects in public. A static site with no build step, no
 framework and no heavy images: plain HTML, CSS and a little progressive
 JavaScript (the page works fully with JavaScript disabled).
@@ -17,7 +17,7 @@ JavaScript (the page works fully with JavaScript disabled).
   links to each repository and live demo, filterable by category.
 - **About** — honest background, no inflated titles.
 - **Stack** — the tools that actually show up in my repositories.
-- **GaláxiaTop** — my YouTube channel about gaming curiosities and easter eggs.
+- **GaláxiaDev** — my dev YouTube channel (@galaxiadev): agents, tools and projects in public.
 - **Contact** — GitHub and YouTube.
 
 ## Run it locally

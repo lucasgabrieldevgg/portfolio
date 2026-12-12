@@ -241,7 +241,7 @@ a:hover { color: var(--accent); }
 .stack-group h3 { font-size: 1.3rem; margin-bottom: 0.7rem; }
 .stack-group ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; color: var(--ink-soft); }
 
-/* ---------- GaláxiaTop ---------- */
+/* ---------- GaláxiaDev ---------- */
 .galaxia { display: grid; grid-template-columns: 1fr; gap: 2rem; align-items: center; background: var(--paper-deep); }
 .galaxia-orbit { width: min(240px, 60vw); height: auto; stroke: var(--ink); fill: var(--accent); }
 .galaxia-orbit circle:last-child { fill: var(--ink); }
@@ -617,7 +617,7 @@ h1 { font-size: clamp(2.9rem, 7.4vw, 5.7rem); }
 .filter-btn.is-active { animation: chip-pop 320ms var(--ease-out); }
 @keyframes chip-pop { 0% { transform: scale(0.94); } 60% { transform: scale(1.04); } 100% { transform: scale(1); } }
 
-/* GaláxiaTop orbit: parallax drift + pulsing planets */
+/* GaláxiaDev orbit: parallax drift + pulsing planets */
 .galaxia-orbit { translate: 0 calc(var(--sy, 0) * 1px); }
 .galaxia { overflow: clip; }
 
