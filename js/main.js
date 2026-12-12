@@ -9,6 +9,11 @@
 
   var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  /* Hero choreography starts only after first paint, so it is not already
+     finished by the time a phone shows the page. */
+  var playHero = function () { document.documentElement.classList.add("mo-play"); };
+  if (reducedMotion) playHero();
+  else requestAnimationFrame(function () { requestAnimationFrame(function () { setTimeout(playHero, 140); }); });
 
   /* ---- Hero title: split into masked words (keeps <em> styling) ---- */
   var title = document.getElementById("hero-title");
@@ -73,7 +78,7 @@
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    }, { threshold: 0.05, rootMargin: "0px 0px -2% 0px" });
     var groupCounts = new Map();
     revealTargets.forEach(function (el) {
       var parent = el.parentElement;
@@ -83,6 +88,13 @@
       el.classList.add("reveal");
       observer.observe(el);
     });
+    /* Fallback: never leave in-viewport content hidden if IO misfires. */
+    setTimeout(function () {
+      revealTargets.forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight && r.bottom > 0) el.classList.add("is-visible");
+      });
+    }, 3000);
   }
 
   /* ---- Project category filter, with a small pop on shown cards ---- */

@@ -661,3 +661,35 @@ h1 { font-size: clamp(2.9rem, 7.4vw, 5.7rem); }
   .project:hover, .project-offset:hover, .stack-group li:hover,
   .project:hover .tags li, .project:hover h3, .contact-list a:hover svg { transform: none; }
 }
+
+/* ===== mobile motion fix: hero plays after first paint, touch feedback,
+   visible continuous motion on small screens, gentle reduced-motion ===== */
+svg{flex:none}
+.brand-mark,.contact-list svg{flex:none;aspect-ratio:1}
+html:not(.mo-play) .hero .eyebrow,html:not(.mo-play) .hero .eyebrow-rule,
+html:not(.mo-play) .word-inner,html:not(.mo-play) .hero-panel,
+html:not(.mo-play) .panel-list li,html:not(.mo-play) .panel-foot,
+html:not(.mo-play) .hero-text>.hero-lede,html:not(.mo-play) .hero-text>.hero-actions,
+html:not(.mo-play) .hero-text>.hero-stats,html:not(.mo-play) .hero-orbit{animation-play-state:paused}
+.js .reveal{opacity:0}
+.js .reveal.is-visible{opacity:1}
+.btn:active::before,.contact-list a:active::before{transform:scaleX(1)}
+.project:active{transform:translateY(-3px);box-shadow:6px 6px 0 var(--ink)}
+.project:active .tags li{transform:translateY(-2px)}
+.contact-list a:active svg{transform:rotate(-8deg) scale(1.12)}
+@media (max-width:560px){
+  .hero-orbit{opacity:.6;top:-9rem;right:-10.5rem}
+  .orbit-planet-a{animation-duration:13s}
+  .orbit-planet-b{animation-duration:9s}
+  .orbit-ring-a{animation-duration:36s}
+  .marquee-track{animation-duration:15s}
+  .hero-stats strong{font-size:1.75rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero .eyebrow,.hero-panel,.panel-list li,.hero-text>.hero-stats{animation:mo-fade .35s ease both}
+  .word-inner{animation:mo-fade .35s ease both;opacity:1;transform:none}
+  .marquee-track,.orbit-ring-a,.orbit-planet-a,.orbit-planet-b{animation:none}
+  .js .reveal{opacity:1;transform:none;transition:opacity .3s ease}
+  .btn,.project,.contact-list a{transition:opacity .25s ease,background-color .25s ease,color .25s ease}
+}
+@keyframes mo-fade{from{opacity:0}to{opacity:1}}
