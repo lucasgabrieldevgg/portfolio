@@ -92,7 +92,7 @@ a:hover { color: var(--accent); }
   font-weight: 900;
   font-size: 1.3rem;
 }
-.brand-mark { width: 2rem; height: 2rem; flex: none; }
+.brand-mark { width: 2.5rem; height: 2.5rem; flex: none; border-radius: 0.65rem; }
 .brand-mark rect { fill: var(--ink); }
 .brand-mark .brand-core { fill: var(--amber); }
 .brand-mark .brand-orbit { fill: none; stroke: var(--paper); stroke-width: 3; }
@@ -771,3 +771,5 @@ html:not(.mo-play) .hero-text>.hero-stats,html:not(.mo-play) .hero-orbit{animati
   .live-repo-card:hover::after,.live-repo-card:hover .live-repo-name{transform:none}
   .js .live-repos-list li{opacity:1;transform:none;transition:opacity .3s ease}
 }
+
+.footer-brand{display:flex;align-items:center;gap:.55rem}.footer-brand img{border-radius:7px;flex:none}
