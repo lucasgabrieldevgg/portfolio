@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lucas Gabriel — Junior AI Dev</title>
+  <meta name="description" content="Portfolio of Lucas Gabriel, a junior AI developer building AI agents and web projects in public.">
+  <meta name="theme-color" content="#17130c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2317130c'/%3E%3Cpath d='M18 14v30h24v8H10V14z' fill='%23f2b33d'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Lucas Gabriel — back to top">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64"></rect><path d="M18 14v30h24v8H10V14z"></path></svg>
+      <span>Lucas Gabriel</span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="#stack">Stack</a>
+      <a href="#galaxiatop">GaláxiaTop</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Hero: left-aligned, asymmetric editorial layout -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-text">
+        <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span>Junior AI dev — building in public</p>
+        <h1 id="hero-title">I build <em>AI agents</em> and the web tools around them.</h1>
+        <p class="hero-lede">I'm Lucas Gabriel. I write small, honest tools that help AI agents work better — message boxes, task rooms, knowledge packs — and web projects I actually use, from a video editor to a daily times-table trainer.</p>
+        <p class="hero-actions">
+          <a class="btn btn-solid" href="#projects">See the projects</a>
+          <a class="btn btn-outline" href="https://github.com/lucasgabrieldevgg" rel="noopener">GitHub profile</a>
+        </p>
+      </div>
+      <aside class="hero-panel" aria-label="What I am working on">
+        <p class="panel-label">Right now</p>
+        <ul class="panel-list">
+          <li><strong>Agents first.</strong> Protocols and infrastructure so agents can talk, report and remember.</li>
+          <li><strong>Web, no bloat.</strong> Static sites and single-file apps that load fast and work offline-minded.</li>
+          <li><strong>Learning out loud.</strong> Every repo is public, tests included, mistakes included.</li>
+        </ul>
+        <p class="panel-foot">“Junior AI dev. Building projects and exploring new technologies.”</p>
+      </aside>
+    </section>
+
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="section-head">
+        <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span>Selected work</p>
+        <h2 id="projects-title">Projects</h2>
+        <p class="section-intro">Eight projects that show how I work. The two big ones come first; the rest are smaller on purpose — each solves one problem and stops there.</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filter projects by category" hidden>
+        <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="filter-btn" data-filter="agents" aria-pressed="false">AI agents</button>
+        <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">Web tools</button>
+        <button type="button" class="filter-btn" data-filter="learning" aria-pressed="false">Learning</button>
+      </div>
+
+      <div class="project-grid">
+        <article class="project project-featured" data-category="web">
+          <p class="project-kicker">Featured · Video editor</p>
+          <h3>GalaxyCut</h3>
+          <p>A video editor that runs on the web and on the desktop. Timeline editing, local Whisper transcription, a silence detector and export up to 8K — built with Next.js, React and Electron.</p>
+          <ul class="tags"><li>TypeScript</li><li>Next.js</li><li>Electron</li></ul>
+          <p class="project-links">
+            <a href="https://galaxycut.vercel.app" rel="noopener">Live demo</a>
+            <a href="https://github.com/lucasgabrieldevgg/galaxycut" rel="noopener">Repository</a>
+          </p>
+        </article>
+
+        <article class="project project-wide" data-category="agents">
+          <p class="project-kicker">Featured · Agent knowledge</p>
+          <h3>Atlas</h3>
+          <p>A knowledge pack with a read-only CLI and an optional MCP server, so agents can search and verify curated guides without network or write access. Pure Python standard library, zero dependencies.</p>
+          <ul class="tags"><li>Python</li><li>MCP</li><li>CLI</li></ul>
+          <p class="project-links">
+            <a href="https://atlas-chi-azure.vercel.app" rel="noopener">Live demo</a>
+            <a href="https://github.com/lucasgabrieldevgg/atlas" rel="noopener">Repository</a>
+          </p>
+        </article>
+
+        <article class="project" data-category="agents">
+          <p class="project-kicker">Agent infrastructure</p>
+          <h3>Sala de Agentes</h3>
+          <p>A shared room where agents work under role-based access and report progress through a strict task protocol: task, done, blocked, decision — with proof required for “done”.</p>
+          <ul class="tags"><li>JavaScript</li><li>REST</li></ul>
+          <p class="project-links">
+            <a href="https://saladeagentes.vercel.app" rel="noopener">Live demo</a>
+            <a href="https://github.com/lucasgabrieldevgg/saladeagentes" rel="noopener">Repository</a>
+          </p>
+        </article>
+
+        <article class="project project-offset" data-category="agents">
+          <p class="project-kicker">Agent infrastructure</p>
+          <h3>Caixa Agente</h3>
+          <p>A message box for agents over plain REST: drop a message in, another agent picks it up. No accounts, no ceremony — a code is the address.</p>
+          <ul class="tags"><li>JavaScript</li><li>REST</li></ul>
+          <p class="project-links">
+            <a href="https://caixa-agente.vercel.app" rel="noopener">Live demo</a>
+            <a href="https://github.com/lucasgabrieldevgg/caixa-agente" rel="noopener">Repository</a>
+          </p>
+        </article>
+
+        <article class="project" data-category="agents">
+          <p class="project-kicker">Agent infrastructure</p>
+          <h3>Docs Agente</h3>
+          <p>Documentation and context storage for agents, readable and writable through a small REST API. One HTML file, no build step, no framework.</p>
+          <ul class="tags"><li>HTML/CSS</li><li>REST</li></ul>
+          <p class="project-links">
+            <a href="https://docs-agente.vercel.app" rel="noopener">Live demo</a>
+            <a href="https://github.com/lucasgabrieldevgg/docs-agente" rel="noopener">Repository</a>
+          </p>
+        </article>
+
+        <article class="project project-offset" data-category="learning">
+          <p class="project-kicker">Learning</p>
+          <h3>LearnFlow</h3>
+          <p>Study sessions with an AI tutor that asks questions back instead of just answering. Built as a single-page app with a small serverless proxy for the model calls.</p>
+          <ul class="tags"><li>JavaScript</li><li>LLMs</li></ul>
+          <p class="project-links">
+            <a href="https://learnflow-ia.vercel.app" rel="noopener">Live demo</a>
+            <a href="https://github.com/lucasgabrieldevgg/learnflow" rel="noopener">Repository</a>
+          </p>
+        </article>
+
+        <article class="project" data-category="web">
+          <p class="project-kicker">Web tool</p>
+          <h3>CodePreview</h3>
+          <p>Preview a static site right in the browser: paste HTML or load a whole folder and it serves the files through a Service Worker, sandboxed away from your data.</p>
+          <ul class="tags"><li>JavaScript</li><li>Service Worker</li></ul>
+          <p class="project-links">
+            <a href="https://lucasgabrieldevgg.github.io/codepreview/" rel="noopener">Live demo</a>
+            <a href="https://github.com/lucasgabrieldevgg/codepreview" rel="noopener">Repository</a>
+          </p>
+        </article>
+
+        <article class="project project-offset" data-category="learning">
+          <p class="project-kicker">Learning</p>
+          <h3>Tabuada Diária</h3>
+          <p>A daily times-table trainer: flashcards that repeat what you miss, quizzes, a 60-second challenge and a streak to protect. Works offline, no account.</p>
+          <ul class="tags"><li>HTML/CSS</li><li>JavaScript</li></ul>
+          <p class="project-links">
+            <a href="https://lucasgabrieldevgg.github.io/tabuada-diaria/" rel="noopener">Live demo</a>
+            <a href="https://github.com/lucasgabrieldevgg/tabuada-diaria" rel="noopener">Repository</a>
+          </p>
+        </article>
+      </div>
+
+      <p class="projects-more">Also on GitHub: agent skills for
+        <a href="https://github.com/lucasgabrieldevgg/reversing" rel="noopener">reverse engineering</a> and
+        <a href="https://github.com/lucasgabrieldevgg/security" rel="noopener">security review</a>,
+        plus everything else at <a href="https://github.com/lucasgabrieldevgg" rel="noopener">github.com/lucasgabrieldevgg</a>.
+      </p>
+    </section>
+
+    <section class="section section-dark" id="about" aria-labelledby="about-title">
+      <div class="about-grid">
+        <div>
+          <p class="eyebrow eyebrow-light"><span class="eyebrow-rule" aria-hidden="true"></span>About</p>
+          <h2 id="about-title">Junior, curious,<br>shipping anyway.</h2>
+        </div>
+        <div class="about-text">
+          <p>I'm a junior developer and a student, and I build in public: the code, the tests and the half-finished ideas all live on GitHub where anyone can read them. No inflated titles — what you see in the repos is exactly where I am.</p>
+          <p>Most of my recent work is about AI agents: how they receive tasks, report back with proof, share documents and pull in the right knowledge at the right time. The rest is web tooling I wanted to exist — an editor, a previewer, a study helper.</p>
+          <p>Outside code, I run <strong>GaláxiaTop</strong>, a YouTube channel about gaming curiosities and easter eggs. Editing those videos is where GalaxyCut came from.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="stack" aria-labelledby="stack-title">
+      <div class="section-head">
+        <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span>Toolbox</p>
+        <h2 id="stack-title">What I actually use</h2>
+        <p class="section-intro">No percentage bars — just the tools that show up in my repositories, grouped by what they're for.</p>
+      </div>
+      <div class="stack-grid">
+        <div class="stack-group">
+          <h3>Languages</h3>
+          <ul><li>JavaScript / TypeScript</li><li>HTML &amp; CSS</li><li>Python</li></ul>
+        </div>
+        <div class="stack-group">
+          <h3>Web</h3>
+          <ul><li>Next.js &amp; React</li><li>Node</li><li>Static sites, no build step</li></ul>
+        </div>
+        <div class="stack-group">
+          <h3>AI agents</h3>
+          <ul><li>LLM-powered tools</li><li>Agent skills &amp; protocols</li><li>MCP servers</li></ul>
+        </div>
+        <div class="stack-group">
+          <h3>Workflow</h3>
+          <ul><li>Git &amp; GitHub</li><li>Vercel deploys</li><li>Tests in CI</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section galaxia" id="galaxiatop" aria-labelledby="galaxia-title">
+      <svg class="galaxia-orbit" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+        <circle cx="100" cy="100" r="86" fill="none" stroke-width="2"></circle>
+        <circle cx="100" cy="100" r="52" fill="none" stroke-width="2"></circle>
+        <circle cx="100" cy="100" r="14"></circle>
+        <circle cx="186" cy="100" r="7"></circle>
+        <circle cx="64" cy="140" r="5"></circle>
+      </svg>
+      <div class="galaxia-text">
+        <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span>YouTube</p>
+        <h2 id="galaxia-title">GaláxiaTop</h2>
+        <p>My channel about gaming curiosities and easter eggs — Minecraft, Roblox, Free Fire and whatever else hides something interesting. It's where I learned to edit, and why I started building my own editor.</p>
+        <p><a class="btn btn-solid" href="https://www.youtube.com/@galaxiatop" rel="noopener">Watch on YouTube</a></p>
+      </div>
+    </section>
+
+    <section class="section section-dark contact" id="contact" aria-labelledby="contact-title">
+      <p class="eyebrow eyebrow-light"><span class="eyebrow-rule" aria-hidden="true"></span>Contact</p>
+      <h2 id="contact-title">Find me where<br>the work is.</h2>
+      <ul class="contact-list">
+        <li>
+          <a href="https://github.com/lucasgabrieldevgg" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.1.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+            <span><strong>GitHub</strong><small>github.com/lucasgabrieldevgg</small></span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.youtube.com/@galaxiatop" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23 7.2a3 3 0 0 0-2.12-2.12C19 4.55 12 4.55 12 4.55s-7 0-8.88.53A3 3 0 0 0 1 7.2 31.3 31.3 0 0 0 .55 12 31.3 31.3 0 0 0 1 16.8a3 3 0 0 0 2.12 2.12c1.88.53 8.88.53 8.88.53s7 0 8.88-.53A3 3 0 0 0 23 16.8 31.3 31.3 0 0 0 23.45 12 31.3 31.3 0 0 0 23 7.2zM9.75 15.02V8.98L15.5 12z"/></svg>
+            <span><strong>YouTube — GaláxiaTop</strong><small>youtube.com/@galaxiatop</small></span>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year">2026</span> Lucas Gabriel. Built with plain HTML, CSS and a little JavaScript — no build step.</p>
+    <p><a href="#top">Back to top</a></p>
+  </footer>
+</body>
+</html>
