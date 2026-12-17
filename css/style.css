@@ -803,3 +803,5 @@ svg{flex:none}
 @media (prefers-reduced-motion: no-preference){
 .orbit-ring-a,.orbit-planet-a,.orbit-planet-b,.orbit-core,.marquee-track,.galaxia-orbit{animation-play-state:running}
 }
+
+.project-shot{width:100%;height:auto;border-radius:12px;margin:.6rem 0;display:block}
