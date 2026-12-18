@@ -1,0 +1,14 @@
+# Lucas Gabriel — Portfolio
+
+> Personal portfolio of Lucas Gabriel, a junior AI developer building AI agents and web projects in public. Home of his dev YouTube channel, GaláxiaDev (@galaxiadev). Static site, no build step.
+
+## Pages
+
+- [Home](https://lucsdevgg.vercel.app/): hero, selected projects, about, stack, GaláxiaDev channel, contact
+- [Privacy](https://lucsdevgg.vercel.app/privacy.html): what this site does and does not collect
+
+## Projects linked from the portfolio
+
+- [Atlas](https://atlas-lg.vercel.app): reference home for AI agents — professional formations, protocols and a credited skills catalog
+- [GalaxyCut](https://galaxycut.vercel.app): free video editor that runs in the browser
+- [GitHub](https://github.com/lucsdevgg): all public repositories
